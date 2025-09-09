@@ -1,0 +1,18 @@
+services:
+  terraform:
+    image: hashicorp/terraform:latest
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - terraform-data:/tmp/terraform
+    environment:
+      - TF_DATA_DIR=/tmp/terraform
+
+  opa:
+    image: openpolicyagent/opa:latest
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+
+volumes:
+  terraform-data:
